@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>เกมฉันคือใคร</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Anuphan:wght@400;600&display=swap">
+</head><body>
+<div id="home">
+<header class="hero"><div class="wrap"><h1>ฉันคือใคร</h1><p>ช่วยกันถามให้รู้ว่าคนบนการ์ดคือใคร แล้วจับให้ได้ว่าใครในวงรู้คำตอบอยู่ก่อนแล้ว</p></div>
+<svg viewBox="0 0 620 250" role="img" aria-label="เงาคนห้าคน คนกลางแอบลืมตา"><g fill="var(--ink)" opacity=".35"><circle cx="150" cy="104" r="46"/><path d="M62 250c0-66 36-96 88-96s88 30 88 96z"/><circle cx="470" cy="104" r="46"/><path d="M382 250c0-66 36-96 88-96s88 30 88 96z"/></g><g fill="var(--ink)" opacity=".65"><circle cx="50" cy="150" r="46"/><path d="M4 128q46-66 92 0z"/><path d="M-40 250c0-40 36-56 90-56s88 16 88 56z"/><circle cx="570" cy="150" r="46"/><path d="M520 176c-10-90 100-104 102-10l6 30z"/><path d="M482 250c0-40 36-56 88-56s90 16 90 56z"/></g><path d="M196 250c0-62 48-92 114-92s114 30 114 92z" fill="var(--hot)"/><circle cx="310" cy="102" r="66" fill="var(--deep)"/><path d="M240 84q70-96 140 0l22 12H218z" fill="var(--hot)"/><g fill="var(--card)"><ellipse cx="286" cy="114" rx="15" ry="11"/><ellipse cx="336" cy="114" rx="15" ry="11"/></g><g fill="#24133f"><circle cx="293" cy="114" r="6"/><circle cx="343" cy="114" r="6"/></g></svg></header>
+<section class="set"><div class="wrap">
+<div><h2>ผู้เล่น</h2><div id="players"></div><button id="add">เพิ่มผู้เล่น</button></div>
+<div><h2>หมวดการ์ด</h2><div class="chips" id="cats"></div></div>
+<div><h2>เวลาถาม</h2><select id="mins" aria-label="เวลาถาม"><option value="3">3 นาที</option><option value="5">5 นาที</option><option value="7">7 นาที</option><option value="10">10 นาที</option></select><label class="ck"><input type="checkbox" id="hint">บอกหมวดให้ทุกคนรู้ (ง่ายขึ้น)</label></div>
+<div><button class="go" id="start">เริ่มเกม</button><p class="msg" id="msg" role="status"></p></div>
+</div></section>
+<section><div class="wrap"><h2>การ์ดและรูป</h2><p id="count"></p><div class="tools"><input id="q" type="search" placeholder="ค้นหาชื่อ" aria-label="ค้นหาชื่อ"><label class="ck"><input type="checkbox" id="nopic">แสดงเฉพาะใบที่ยังไม่มีรูป</label></div><div id="deck"></div></div></section>
+<section class="set"><div class="wrap"><div><h2>วิธีเล่น</h2><ol><li>ส่งมือถือวนให้ทุกคนดูบทบาทของตัวเองทีละคน ห้ามให้คนอื่นเห็น</li><li>ผู้คุมเกมกับ Insider จะเห็นคำตอบ ผู้คุมเกมเปิดเผยตัวได้ แต่ Insider ต้องปิดไว้</li><li>ทุกคนถามผู้คุมเกม ซึ่งตอบได้แค่ ใช่ ไม่ใช่ หรือไม่รู้</li><li>หมดเวลาแล้วยังทายไม่ถูก แพ้ทุกคนรวมทั้ง Insider</li><li>ถ้าทายถูก คุยกันต่อแล้วชี้ตัว Insider พร้อมกัน ถ้าเสียงเท่ากันให้คนที่ทายถูกตัดสิน</li><li>จับถูก ผู้คุมเกมกับคนทั่วไปได้คนละ 1 คะแนน จับผิด Insider ได้ 1 คะแนน</li></ol></div></div></section>
+</div>
+<main id="game" class="wrap" hidden></main>
+<dialog id="dlg" aria-labelledby="dn"><div><div class="pic" id="dp"></div><h2 id="dn"></h2><p id="dc"></p><a class="btn" id="ds" target="_blank" rel="noopener">ค้นหารูปใน Google</a><input type="file" id="file" accept="image/*"><label class="btn go" for="file">เลือกรูปจากมือถือ</label><p class="msg" id="dm" role="status"></p><button id="dr">ลบรูป</button><button id="dt"></button><button id="dx">ปิด</button></div></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>

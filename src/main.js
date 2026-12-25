@@ -19,7 +19,7 @@ let ac,rang=0,armed=0,cur=null;
 const beep=()=>{try{navigator.vibrate?.([300,100,300]);[0,.3,.6].forEach(t=>{const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=740;o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.18)})}catch(e){}};
 const home=()=>{
  $('players').innerHTML=S.p.map((p,i)=>`<div class="row"><input id="pn${i}" data-i="${i}" maxlength="20" aria-label="ชื่อผู้เล่นคนที่ ${i+1}" value="${esc(p.n)}"><button data-x="${i}" aria-label="เอา ${esc(p.n)} ออก" ${S.p.length<5?'disabled style="opacity:.35"':''}>ลบ</button></div>`).join('');
- $('add').hidden=S.p.length>7;$('mins').value=S.mins;$('hint').checked=S.hint;
+ $('add').hidden=S.p.length>9;$('mins').value=S.mins;$('hint').checked=S.hint;
  $('cats').innerHTML=`<button data-c="all">ทั้งหมด</button>`+C.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join('');marks();deck()};
 const marks=()=>$('cats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='all'?S.cat.every(Boolean):!!S.cat[b.dataset.c]));
 const deck=()=>{const q=$('q').value.trim().toLowerCase(),np=$('nopic').checked;
